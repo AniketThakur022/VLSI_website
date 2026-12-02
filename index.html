@@ -1,0 +1,556 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VLSI Courses: RTL Design, Verification, Physical Design &amp; DFT — SiliconPath Academy</title>
+  <meta name="description" content="Industry-aligned VLSI training in RTL design, design verification (SystemVerilog & UVM), physical design, STA, DFT, analog layout and FPGA — for students and working engineers.">
+  <meta name="theme-color" content="#050b1a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="SiliconPath Academy — From logic gates to tape-out">
+  <meta property="og:description" content="Industry-aligned VLSI programs in RTL design, verification, physical design, DFT and analog layout.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/js/site-config.js" defer></script>
+  <script src="assets/js/data/courses.js" defer></script>
+  <script src="assets/js/icons.js" defer></script>
+  <script src="assets/js/circuit-bg.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/catalog.js" defer></script>
+  <script src="assets/js/effects.js" defer></script>
+</head>
+<body data-page="home">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="circuit-bg" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SiliconPath Academy — home">
+        <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="lg-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+          <path d="M14 2.5v4M20 2.5v4M26 2.5v4M14 33.5v4M20 33.5v4M26 33.5v4M2.5 14h4M2.5 20h4M2.5 26h4M33.5 14h4M33.5 20h4M33.5 26h4" stroke="#f5c96b" stroke-width="2" stroke-linecap="round"/>
+          <rect x="7" y="7" width="26" height="26" rx="6" fill="#0b1430" stroke="url(#lg-h)" stroke-width="1.8"/>
+          <path class="brand-trace" d="M13 25h6V15h8" fill="none" stroke="url(#lg-h)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="13" cy="25" r="2.4" fill="#22d3ee"/><circle cx="27" cy="15" r="2.4" fill="#a78bfa"/>
+        </svg>
+        <span class="brand-text"><span class="brand-name">Silicon<span>Path</span></span><span class="brand-tag">Academy</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="courses.html">Courses</a></li>
+          <li><a href="#flow">Design flow</a></li>
+          <li><a href="#path">Learning path</a></li>
+          <li><a href="#teams">For teams</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm" href="#contact">Book free counselling</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- ============================================================ HERO -->
+    <section class="hero" aria-labelledby="hero-title">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <p class="hero-eyebrow" data-reveal><span class="live-dot" aria-hidden="true"></span>VLSI training for students &amp; professionals</p>
+          <h1 class="hero-title" id="hero-title" data-reveal style="--delay:.08s">
+            <span class="line">From logic gates</span>
+            <span class="line">to <span class="text-grad">tape-out.</span></span>
+          </h1>
+          <p class="hero-lead" data-reveal style="--delay:.16s">Industry-aligned programs in RTL design, verification, physical design, DFT and analog layout — for students launching a semiconductor career and engineers ready to level up.</p>
+          <div class="hero-ctas" data-reveal style="--delay:.24s">
+            <a class="btn btn-primary btn-lg" href="courses.html">Explore programs <i data-icon="arrow-right"></i></a>
+            <a class="btn btn-ghost btn-lg" href="#contact">Book a free counselling call</a>
+          </div>
+          <div class="audience" data-reveal style="--delay:.32s">
+            <a class="audience-card" href="courses.html?audience=students">
+              <span class="audience-icon"><i data-icon="cap"></i></span>
+              <span><strong>Student or fresher?</strong><small>Start from fundamentals, finish with a portfolio.</small></span>
+              <i data-icon="arrow-right" class="audience-arrow"></i>
+            </a>
+            <a class="audience-card" href="courses.html?audience=professionals" style="--accent:#a78bfa">
+              <span class="audience-icon"><i data-icon="briefcase"></i></span>
+              <span><strong>Working engineer?</strong><small>Master classes in UVM, STA, low-power &amp; CDC.</small></span>
+              <i data-icon="arrow-right" class="audience-arrow"></i>
+            </a>
+          </div>
+        </div>
+        <div class="hero-visual" aria-hidden="true">
+          <div class="chip-scene" data-chip-scene></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ SKILLS MARQUEE -->
+    <section class="marquee-band" aria-label="Skills and technologies covered">
+      <div class="marquee" data-marquee>
+        <ul class="marquee-track">
+          <li class="marquee-item">Verilog</li><li class="marquee-item">SystemVerilog</li><li class="marquee-item">UVM</li>
+          <li class="marquee-item">SVA</li><li class="marquee-item">Functional coverage</li><li class="marquee-item">AMBA AXI4 · APB</li>
+          <li class="marquee-item">CDC / RDC</li><li class="marquee-item">Lint</li><li class="marquee-item">Logic synthesis</li>
+          <li class="marquee-item">SDC constraints</li><li class="marquee-item">Static timing analysis</li><li class="marquee-item">RISC-V</li>
+        </ul>
+      </div>
+      <div class="marquee marquee--reverse" data-marquee>
+        <ul class="marquee-track">
+          <li class="marquee-item">Floorplanning</li><li class="marquee-item">Placement</li><li class="marquee-item">Clock tree synthesis</li>
+          <li class="marquee-item">Routing</li><li class="marquee-item">DRC / LVS</li><li class="marquee-item">IR drop &amp; EM</li>
+          <li class="marquee-item">Scan &amp; ATPG</li><li class="marquee-item">MBIST · JTAG</li><li class="marquee-item">UPF low-power</li>
+          <li class="marquee-item">FinFET layout</li><li class="marquee-item">Op-amps · Bandgap</li><li class="marquee-item">FPGA</li>
+          <li class="marquee-item">TCL · Python · Linux</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- ============================================================ DESIGN FLOW -->
+    <section class="section" id="flow" aria-labelledby="flow-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">01 · The chip design flow</p>
+          <h2 id="flow-title">Every chip follows one flow. <span class="text-grad">Find your place in it.</span></h2>
+          <p class="section-lead">VLSI careers map to stages of the design flow. See what happens at each stage, the role that owns it, and the program that prepares you for it.</p>
+        </div>
+
+        <div class="flow">
+          <div class="flow-row" data-reveal>
+            <div class="flow-row-label">Front-end<small>Logic &amp; function — what the chip does</small></div>
+            <ol class="flow-track">
+              <li class="flow-stage">
+                <span class="flow-num">01</span>
+                <h3>Specification</h3>
+                <p>Architects define features, interfaces, and power, performance &amp; area targets.</p>
+                <div class="flow-meta">
+                  <span class="flow-role"><i data-icon="user"></i>Architect / systems engineer</span>
+                  <a class="flow-link" href="course.html?c=vlsi-foundations">VLSI Foundations <i data-icon="arrow-right"></i></a>
+                </div>
+              </li>
+              <li class="flow-stage">
+                <span class="flow-num">02</span>
+                <h3>RTL design</h3>
+                <p>The hardware is described in Verilog/SystemVerilog — datapaths, FSMs and interfaces.</p>
+                <div class="flow-meta">
+                  <span class="flow-role"><i data-icon="user"></i>RTL Design Engineer</span>
+                  <a class="flow-link" href="course.html?c=rtl-design">RTL Design &amp; Integration <i data-icon="arrow-right"></i></a>
+                </div>
+              </li>
+              <li class="flow-stage">
+                <span class="flow-num">03</span>
+                <h3>Verification</h3>
+                <p>Constrained-random testbenches, UVM, assertions and coverage prove the RTL works.</p>
+                <div class="flow-meta">
+                  <span class="flow-role"><i data-icon="user"></i>Design Verification Engineer</span>
+                  <a class="flow-link" href="course.html?c=design-verification">Design Verification <i data-icon="arrow-right"></i></a>
+                </div>
+              </li>
+              <li class="flow-stage">
+                <span class="flow-num">04</span>
+                <h3>Synthesis</h3>
+                <p>RTL is mapped to standard cells under timing constraints, with lint and CDC checks.</p>
+                <div class="flow-meta">
+                  <span class="flow-role"><i data-icon="user"></i>Front-end implementation</span>
+                  <a class="flow-link" href="course.html?c=cdc-lint-masterclass">CDC, RDC &amp; Lint <i data-icon="arrow-right"></i></a>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="flow-row flow-row--back" data-reveal>
+            <div class="flow-row-label">Back-end<small>Physical &amp; test — how it is built</small></div>
+            <ol class="flow-track" start="5">
+              <li class="flow-stage">
+                <span class="flow-num">05</span>
+                <h3>DFT</h3>
+                <p>Scan chains, compression and BIST make every manufactured die testable.</p>
+                <div class="flow-meta">
+                  <span class="flow-role"><i data-icon="user"></i>DFT Engineer</span>
+                  <a class="flow-link" href="course.html?c=dft">Design for Testability <i data-icon="arrow-right"></i></a>
+                </div>
+              </li>
+              <li class="flow-stage">
+                <span class="flow-num">06</span>
+                <h3>Physical design</h3>
+                <p>Floorplanning, placement, clock tree synthesis and routing turn the netlist into layout.</p>
+                <div class="flow-meta">
+                  <span class="flow-role"><i data-icon="user"></i>Physical Design Engineer</span>
+                  <a class="flow-link" href="course.html?c=physical-design">Physical Design <i data-icon="arrow-right"></i></a>
+                </div>
+              </li>
+              <li class="flow-stage">
+                <span class="flow-num">07</span>
+                <h3>Sign-off</h3>
+                <p>Static timing, DRC/LVS, IR-drop and EM checks confirm the chip is ready to build.</p>
+                <div class="flow-meta">
+                  <span class="flow-role"><i data-icon="user"></i>STA / Physical Verification Engineer</span>
+                  <a class="flow-link" href="course.html?c=sta-masterclass">STA Master Class <i data-icon="arrow-right"></i></a>
+                </div>
+              </li>
+              <li class="flow-stage">
+                <span class="flow-num">08</span>
+                <h3>Tape-out</h3>
+                <p>The final GDSII goes to the foundry — the milestone every chip team works toward.</p>
+                <div class="flow-meta">
+                  <span class="flow-role"><i data-icon="users"></i>The whole team</span>
+                  <a class="flow-link" href="course.html?c=riscv-rtl-to-gdsii">RISC-V RTL-to-GDSII <i data-icon="arrow-right"></i></a>
+                </div>
+              </li>
+            </ol>
+          </div>
+
+          <div class="flow-analog" data-reveal>
+            <div class="flow-row-label">Analog lane<small>Circuits that sense, convert &amp; power</small></div>
+            <div class="flow-analog-card">
+              <ol class="flow-analog-steps">
+                <li>Schematic</li><li>PVT simulation</li><li>Custom layout</li><li>DRC · LVS · PEX</li><li>Integration</li>
+              </ol>
+              <div class="flow-analog-links">
+                <a class="flow-link" href="course.html?c=analog-design">Analog IC Design <i data-icon="arrow-right"></i></a>
+                <a class="flow-link" href="course.html?c=analog-layout">Analog Layout <i data-icon="arrow-right"></i></a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ PROGRAMS -->
+    <section class="section" id="programs" aria-labelledby="programs-title">
+      <div class="container">
+        <div class="section-head section-head--split" data-reveal>
+          <div>
+            <p class="eyebrow">02 · Programs</p>
+            <h2 id="programs-title">Programs for every stage of your career</h2>
+            <p class="section-lead">Start from zero, specialise in a domain, or sharpen one advanced skill — every program is built around hands-on work.</p>
+          </div>
+          <a class="btn btn-ghost" href="courses.html">Browse all courses <i data-icon="arrow-right"></i></a>
+        </div>
+        <div class="tabs" role="tablist" aria-label="Program types" data-program-tabs>
+          <button class="tab" role="tab" id="tab-career" data-type="career" aria-controls="program-panel" aria-selected="true">Career programs <span class="count"></span></button>
+          <button class="tab" role="tab" id="tab-masterclass" data-type="masterclass" aria-controls="program-panel" aria-selected="false" tabindex="-1">Master classes <span class="count"></span></button>
+          <button class="tab" role="tab" id="tab-project" data-type="project" aria-controls="program-panel" aria-selected="false" tabindex="-1">Projects <span class="count"></span></button>
+        </div>
+        <p class="tab-desc" data-tab-desc></p>
+        <div class="course-grid" id="program-panel" role="tabpanel" aria-labelledby="tab-career" data-program-grid></div>
+        <noscript><p class="grid-empty">Please enable JavaScript to browse programs, or <a href="#contact">contact us</a> for the full catalog.</p></noscript>
+      </div>
+    </section>
+
+    <!-- ============================================================ HOW YOU LEARN -->
+    <section class="section band" id="learn" aria-labelledby="learn-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <p class="eyebrow">03 · How you’ll learn</p>
+          <h2 id="learn-title">Learn it the way it’s done on <span class="text-grad">real chip projects</span></h2>
+          <p class="section-lead">Concepts, then practice, then a project you can defend — with support at every step.</p>
+        </div>
+      </div>
+      <div class="waveform" data-waveform aria-hidden="true"></div>
+      <div class="container">
+        <div class="feature-grid" style="margin-top:clamp(36px,5vw,56px)">
+          <article class="feature" data-reveal>
+            <span class="feature-icon"><i data-icon="book"></i></span>
+            <h3>Industry-aligned curriculum</h3>
+            <p>Built around the real chip design flow and the methodologies production teams use — not just textbook theory.</p>
+          </article>
+          <article class="feature" data-reveal style="--accent:#34d399;--delay:.06s">
+            <span class="feature-icon"><i data-icon="lab"></i></span>
+            <h3>Hands-on labs</h3>
+            <p>Every concept is followed by practice: write RTL, build testbenches, constrain designs, fix timing and DRC issues.</p>
+          </article>
+          <article class="feature" data-reveal style="--accent:#a78bfa;--delay:.12s">
+            <span class="feature-icon"><i data-icon="folder"></i></span>
+            <h3>Portfolio projects</h3>
+            <p>Finish with projects you can publish and walk an interviewer through — from protocol VIPs to a RISC-V core.</p>
+          </article>
+          <article class="feature" data-reveal style="--accent:#38bdf8">
+            <span class="feature-icon"><i data-icon="message"></i></span>
+            <h3>Mentor support</h3>
+            <p>Get doubts cleared and your work reviewed, so you understand the “why” behind every step of the flow.</p>
+          </article>
+          <article class="feature" data-reveal style="--accent:#fbbf24;--delay:.06s">
+            <span class="feature-icon"><i data-icon="target"></i></span>
+            <h3>Interview preparation</h3>
+            <p>Mock technical interviews, resume reviews and topic-wise practice questions for your target role.</p>
+          </article>
+          <article class="feature" data-reveal style="--accent:#fb7185;--delay:.12s">
+            <span class="feature-icon"><i data-icon="compass"></i></span>
+            <h3>Career guidance</h3>
+            <p>Not sure which domain fits you? Get help choosing a track based on your background, strengths and goals.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ LEARNING PATH -->
+    <section class="section" id="path" aria-labelledby="path-title">
+      <div class="container">
+        <div class="section-head section-head--center" data-reveal>
+          <p class="eyebrow">04 · Learning path</p>
+          <h2 id="path-title">Your path from fundamentals to <span class="text-grad">interview-ready</span></h2>
+          <p class="section-lead">A clear sequence, so you always know what to learn next — and why.</p>
+        </div>
+        <ol class="roadmap" data-roadmap>
+          <li class="roadmap-step">
+            <span class="roadmap-node" aria-hidden="true">01</span>
+            <div class="roadmap-card" data-reveal>
+              <span class="roadmap-kicker">Plan</span>
+              <h3>Talk to a counsellor</h3>
+              <p>Share your background and goals. We’ll recommend a track and a realistic study plan.</p>
+              <ul class="tag-list"><li>Track selection</li><li>Study plan</li></ul>
+            </div>
+          </li>
+          <li class="roadmap-step">
+            <span class="roadmap-node" aria-hidden="true">02</span>
+            <div class="roadmap-card" data-reveal>
+              <span class="roadmap-kicker">Foundations</span>
+              <h3>Build strong fundamentals</h3>
+              <p>Digital electronics, CMOS, Verilog and Linux — the core every VLSI role builds on.</p>
+              <ul class="tag-list"><li>Digital logic</li><li>CMOS</li><li>Verilog</li><li>Linux</li></ul>
+            </div>
+          </li>
+          <li class="roadmap-step">
+            <span class="roadmap-node" aria-hidden="true">03</span>
+            <div class="roadmap-card" data-reveal>
+              <span class="roadmap-kicker">Specialise</span>
+              <h3>Go deep in one domain</h3>
+              <p>RTL design, verification, physical design, DFT, analog or FPGA — with hands-on labs throughout.</p>
+              <ul class="tag-list"><li>RTL</li><li>DV / UVM</li><li>PD / STA</li><li>DFT</li><li>Analog</li></ul>
+            </div>
+          </li>
+          <li class="roadmap-step">
+            <span class="roadmap-node" aria-hidden="true">04</span>
+            <div class="roadmap-card" data-reveal>
+              <span class="roadmap-kicker">Build</span>
+              <h3>Create your portfolio</h3>
+              <p>Complete projects you can demo and explain, documented on GitHub for recruiters to see.</p>
+              <ul class="tag-list"><li>AXI4 VIP</li><li>RISC-V core</li><li>Async FIFO</li></ul>
+            </div>
+          </li>
+          <li class="roadmap-step">
+            <span class="roadmap-node" aria-hidden="true">05</span>
+            <div class="roadmap-card" data-reveal>
+              <span class="roadmap-kicker">Launch</span>
+              <h3>Get interview-ready</h3>
+              <p>Mock interviews, resume reviews and focused revision before you start applying.</p>
+              <ul class="tag-list"><li>Mock interviews</li><li>Resume review</li><li>Revision</li></ul>
+            </div>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============================================================ PROFESSIONALS & TEAMS -->
+    <section class="section" id="teams" aria-labelledby="teams-title">
+      <div class="container">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">05 · For professionals &amp; teams</p>
+          <h2 id="teams-title">Already in the industry? <span class="text-grad">Go deeper.</span></h2>
+          <p class="section-lead">Focused learning for experienced engineers, and tailored training for engineering teams.</p>
+        </div>
+        <div class="split-cards">
+          <article class="panel" data-reveal>
+            <svg class="panel-art" viewBox="0 0 200 200" fill="none" aria-hidden="true" focusable="false">
+              <path d="M70 50V28M90 50V18M110 50V18M130 50V28M70 150v22M90 150v32M110 150v32M130 150v22M50 70H28M50 90H18M50 110H18M50 130H28M150 70h22M150 90h32M150 110h32M150 130h22" stroke="#f5c96b" stroke-opacity=".6" stroke-width="1.5" stroke-linecap="round"/>
+              <rect x="50" y="50" width="100" height="100" rx="12" stroke="#22d3ee" stroke-opacity=".7" stroke-width="1.5"/>
+              <rect x="78" y="78" width="44" height="44" rx="6" stroke="#a78bfa" stroke-opacity=".8" stroke-width="1.5"/>
+              <circle cx="90" cy="18" r="3" fill="#22d3ee"/><circle cx="182" cy="110" r="3" fill="#a78bfa"/>
+            </svg>
+            <span class="badge"><i data-icon="briefcase"></i>For working engineers</span>
+            <h3>Go deeper without pausing your career.</h3>
+            <p>Focused master classes for engineers who want to master an advanced topic, step up to a senior role, or switch domains.</p>
+            <ul class="check-list">
+              <li><i data-icon="check"></i>Advanced UVM, STA sign-off, low-power (UPF) and CDC/RDC</li>
+              <li><i data-icon="check"></i>Scripting that automates your day-to-day flow</li>
+              <li><i data-icon="check"></i>Guidance for domain switches — e.g. verification to physical design</li>
+            </ul>
+            <a class="btn btn-primary" href="courses.html?type=masterclass">Browse master classes <i data-icon="arrow-right"></i></a>
+          </article>
+          <article class="panel panel--team" data-reveal style="--accent:#a78bfa;--delay:.08s">
+            <svg class="panel-art" viewBox="0 0 200 200" fill="none" aria-hidden="true" focusable="false">
+              <rect x="30" y="40" width="60" height="44" rx="6" stroke="#a78bfa" stroke-opacity=".75" stroke-width="1.5"/>
+              <rect x="110" y="40" width="60" height="44" rx="6" stroke="#22d3ee" stroke-opacity=".7" stroke-width="1.5"/>
+              <rect x="70" y="120" width="60" height="44" rx="6" stroke="#f5c96b" stroke-opacity=".7" stroke-width="1.5"/>
+              <path d="M60 84v18h80V84M100 102v18" stroke="#8b9ad6" stroke-opacity=".7" stroke-width="1.5"/>
+              <circle cx="100" cy="102" r="3" fill="#a78bfa"/>
+            </svg>
+            <span class="badge" style="--accent:#a78bfa"><i data-icon="users"></i>For companies &amp; teams</span>
+            <h3>Upskill your team on your own flow.</h3>
+            <p>Training tailored to your team’s projects, methodology and experience level — from fresher onboarding to advanced topics.</p>
+            <ul class="check-list">
+              <li><i data-icon="check"></i>Curriculum mapped to your design &amp; verification flow</li>
+              <li><i data-icon="check"></i>Onboarding bootcamps for new graduate hires</li>
+              <li><i data-icon="check"></i>Assessments and progress reports for managers</li>
+            </ul>
+            <a class="btn btn-ghost" href="index.html?interest=corporate#contact">Request a proposal <i data-icon="arrow-right"></i></a>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ FAQ -->
+    <section class="section" id="faq" aria-labelledby="faq-title">
+      <div class="container faq-grid">
+        <div class="section-head" data-reveal>
+          <p class="eyebrow">06 · FAQ</p>
+          <h2 id="faq-title">Questions, answered</h2>
+          <p class="section-lead">Can’t find what you’re looking for? <a href="#contact">Ask us directly</a>.</p>
+        </div>
+        <div class="faq-list" data-reveal>
+          <details class="faq-item" open>
+            <summary>Do I need prior VLSI experience to join?</summary>
+            <div class="faq-body"><p>No. If you’re new to VLSI, start with the VLSI Foundations program, which covers digital electronics, CMOS basics and Verilog from first principles. A counselling call can help you pick the right starting point.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Front-end, back-end or analog — which track should I choose?</summary>
+            <div class="faq-body"><p>Front-end roles (RTL design, verification) focus on describing and proving the logic, and suit people who enjoy coding and debugging. Back-end roles (physical design, STA, DFT) turn that logic into a manufacturable, testable chip and suit people who like optimisation and analysis. Analog roles (circuit design, layout) work at transistor level. If you’re unsure, start with Foundations and decide once you’ve tried each area.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>I’m already working. Can I switch into VLSI or change domains?</summary>
+            <div class="faq-body"><p>Yes. The master classes and career programs are designed so working engineers can move into VLSI from adjacent fields, or switch between VLSI domains. A counselling call helps map your current skills to a realistic target role.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Will I get hands-on practice?</summary>
+            <div class="faq-body"><p>Yes — every program combines concepts with labs, and each one includes projects you can add to your portfolio. You can see the full module list and projects on each program’s page.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>How do you help with interviews?</summary>
+            <div class="faq-body"><p>Through mock technical interviews, resume reviews and topic-wise practice questions for your target role, so you go into real interviews prepared.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>What are the fees and batch timings?</summary>
+            <div class="faq-body"><p>Fees and schedules vary by program. Send an enquiry or book a counselling call and we’ll share current fees and upcoming batch dates for the programs you’re interested in.</p></div>
+          </details>
+          <details class="faq-item">
+            <summary>Do you offer training for companies?</summary>
+            <div class="faq-body"><p>Yes. We can tailor a program to your team’s flow, tools and experience level — <a href="index.html?interest=corporate#contact">request a proposal</a> and tell us what your team needs.</p></div>
+          </details>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============================================================ CONTACT -->
+    <section class="section" id="contact" aria-labelledby="contact-title">
+      <div class="container contact-grid">
+        <div class="contact-copy" data-reveal>
+          <p class="eyebrow">07 · Get started</p>
+          <h2 id="contact-title">Not sure where to start? <span class="text-grad">Talk to us.</span></h2>
+          <p>Tell us about your background and goals. We’ll recommend a track and share fees and upcoming batch details.</p>
+          <ul class="contact-points">
+            <li><i data-icon="check"></i>A track recommendation for your profile</li>
+            <li><i data-icon="check"></i>Fee and batch details</li>
+            <li><i data-icon="check"></i>Answers to your career questions</li>
+          </ul>
+          <ul class="contact-list" data-contact-list></ul>
+        </div>
+
+        <form class="form-card" data-enquiry-form novalidate aria-labelledby="form-title" data-reveal style="--delay:.08s">
+          <h3 id="form-title">Request a call back</h3>
+          <p>Takes under a minute. Fields marked <span class="req" style="color:var(--rose)">*</span> are required.</p>
+          <div class="form-grid">
+            <div class="field">
+              <label for="f-name">Full name<span class="req" aria-hidden="true">*</span></label>
+              <input id="f-name" name="name" type="text" autocomplete="name" required aria-describedby="e-name">
+              <span class="field-error" id="e-name" data-error-for="name"></span>
+            </div>
+            <div class="field">
+              <label for="f-email">Email<span class="req" aria-hidden="true">*</span></label>
+              <input id="f-email" name="email" type="email" autocomplete="email" required aria-describedby="e-email">
+              <span class="field-error" id="e-email" data-error-for="email"></span>
+            </div>
+            <div class="field">
+              <label for="f-phone">Phone / WhatsApp<span class="req" aria-hidden="true">*</span></label>
+              <input id="f-phone" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+91" required aria-describedby="e-phone">
+              <span class="field-error" id="e-phone" data-error-for="phone"></span>
+            </div>
+            <div class="field">
+              <label for="f-role">I am a<span class="req" aria-hidden="true">*</span></label>
+              <select id="f-role" name="role" required aria-describedby="e-role">
+                <option value="">Select…</option>
+                <option value="student">Student / fresher</option>
+                <option value="professional">Working professional</option>
+                <option value="company">Company / team</option>
+              </select>
+              <span class="field-error" id="e-role" data-error-for="role"></span>
+            </div>
+            <div class="field field--full">
+              <label for="f-interest">Interested in <span class="opt">(optional)</span></label>
+              <select id="f-interest" name="interest">
+                <option value="not-sure">Not sure yet — help me choose</option>
+                <option value="corporate-training">Corporate / team training</option>
+              </select>
+            </div>
+            <div class="field field--full">
+              <label for="f-message">Anything we should know? <span class="opt">(optional)</span></label>
+              <textarea id="f-message" name="message" rows="4" placeholder="e.g. your degree, current role, or the domain you’re curious about"></textarea>
+            </div>
+            <div class="field field--full">
+              <label class="checkbox"><input type="checkbox" name="consent" value="yes" required aria-describedby="e-consent"><span>I agree to be contacted by SiliconPath Academy about this enquiry.</span></label>
+              <span class="field-error" id="e-consent" data-error-for="consent"></span>
+            </div>
+          </div>
+          <input type="text" name="_gotcha" tabindex="-1" autocomplete="off" class="visually-hidden" aria-hidden="true">
+          <div class="form-actions">
+            <button class="btn btn-primary btn-lg btn-block" type="submit">Request a call back <i data-icon="arrow-right"></i></button>
+            <p class="form-note">Your details are used only to respond to this enquiry.</p>
+          </div>
+          <div class="form-status" data-form-status role="status" aria-live="polite"></div>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="SiliconPath Academy — home">
+          <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="lg-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+            <path d="M14 2.5v4M20 2.5v4M26 2.5v4M14 33.5v4M20 33.5v4M26 33.5v4M2.5 14h4M2.5 20h4M2.5 26h4M33.5 14h4M33.5 20h4M33.5 26h4" stroke="#f5c96b" stroke-width="2" stroke-linecap="round"/>
+            <rect x="7" y="7" width="26" height="26" rx="6" fill="#0b1430" stroke="url(#lg-f)" stroke-width="1.8"/>
+            <path class="brand-trace" d="M13 25h6V15h8" fill="none" stroke="url(#lg-f)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="13" cy="25" r="2.4" fill="#22d3ee"/><circle cx="27" cy="15" r="2.4" fill="#a78bfa"/>
+          </svg>
+          <span class="brand-text"><span class="brand-name">Silicon<span>Path</span></span><span class="brand-tag">Academy</span></span>
+        </a>
+        <p>Industry-aligned VLSI training in RTL design, verification, physical design, DFT, analog layout and FPGA — for students and working engineers.</p>
+        <ul class="footer-social" data-social></ul>
+      </div>
+      <nav aria-label="Programs">
+        <h3>Programs</h3>
+        <ul>
+          <li><a href="courses.html?type=career">Career programs</a></li>
+          <li><a href="courses.html?type=masterclass">Master classes</a></li>
+          <li><a href="courses.html?type=project">Projects</a></li>
+          <li><a href="courses.html?audience=students">For students</a></li>
+          <li><a href="courses.html?audience=professionals">For professionals</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Explore">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="#flow">Design flow</a></li>
+          <li><a href="#path">Learning path</a></li>
+          <li><a href="#teams">For teams</a></li>
+          <li><a href="#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Contact</h3>
+        <ul class="footer-contact" data-footer-contact data-form-link="#contact"></ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> SiliconPath Academy. All rights reserved.</p>
+      <p class="mono">// from logic gates to tape-out</p>
+    </div>
+  </footer>
+</body>
+</html>

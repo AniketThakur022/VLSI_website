@@ -1,0 +1,160 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>All VLSI Courses &amp; Programs — SiliconPath Academy</title>
+  <meta name="description" content="Browse VLSI career programs, master classes and portfolio projects: RTL design, design verification with UVM, physical design, STA, DFT, analog layout, FPGA and scripting.">
+  <meta name="theme-color" content="#050b1a">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="All VLSI courses — SiliconPath Academy">
+  <meta property="og:description" content="Career programs, master classes and portfolio projects across the chip design flow.">
+  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/fonts/inter-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script>document.documentElement.classList.add('js');</script>
+  <script src="assets/js/site-config.js" defer></script>
+  <script src="assets/js/data/courses.js" defer></script>
+  <script src="assets/js/icons.js" defer></script>
+  <script src="assets/js/circuit-bg.js" defer></script>
+  <script src="assets/js/main.js" defer></script>
+  <script src="assets/js/catalog.js" defer></script>
+</head>
+<body data-page="courses">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <canvas id="circuit-bg" aria-hidden="true"></canvas>
+  <div class="bg-vignette" aria-hidden="true"></div>
+
+  <header class="site-header" data-header>
+    <div class="container header-inner">
+      <a class="brand" href="index.html" aria-label="SiliconPath Academy — home">
+        <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+          <defs><linearGradient id="lg-h" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+          <path d="M14 2.5v4M20 2.5v4M26 2.5v4M14 33.5v4M20 33.5v4M26 33.5v4M2.5 14h4M2.5 20h4M2.5 26h4M33.5 14h4M33.5 20h4M33.5 26h4" stroke="#f5c96b" stroke-width="2" stroke-linecap="round"/>
+          <rect x="7" y="7" width="26" height="26" rx="6" fill="#0b1430" stroke="url(#lg-h)" stroke-width="1.8"/>
+          <path class="brand-trace" d="M13 25h6V15h8" fill="none" stroke="url(#lg-h)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+          <circle cx="13" cy="25" r="2.4" fill="#22d3ee"/><circle cx="27" cy="15" r="2.4" fill="#a78bfa"/>
+        </svg>
+        <span class="brand-text"><span class="brand-name">Silicon<span>Path</span></span><span class="brand-tag">Academy</span></span>
+      </a>
+      <nav class="site-nav" id="site-nav" aria-label="Primary">
+        <ul>
+          <li><a href="courses.html" aria-current="page">Courses</a></li>
+          <li><a href="index.html#flow">Design flow</a></li>
+          <li><a href="index.html#path">Learning path</a></li>
+          <li><a href="index.html#teams">For teams</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+        <a class="btn btn-primary btn-sm" href="index.html#contact">Book free counselling</a>
+      </nav>
+      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="main">
+    <section class="page-hero" aria-labelledby="page-title">
+      <div class="container">
+        <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Courses</li></ol></nav>
+        <p class="eyebrow" data-reveal>Catalog</p>
+        <h1 id="page-title" data-reveal>Programs &amp; <span class="text-grad">courses</span></h1>
+        <p class="section-lead" data-reveal>Career programs for a complete specialisation, master classes for one advanced skill, and guided projects for your portfolio. Filter by who you are and the domain you want to work in.</p>
+      </div>
+    </section>
+
+    <section class="container" data-catalog aria-label="Course catalog" style="padding-bottom:clamp(64px,9vw,110px)">
+      <div class="catalog-controls" data-reveal>
+        <form class="search" role="search" onsubmit="return false">
+          <i data-icon="search"></i>
+          <label class="visually-hidden" for="catalog-search">Search programs</label>
+          <input id="catalog-search" type="search" placeholder="Search by topic, skill or role — e.g. UVM, timing, layout" autocomplete="off" data-catalog-search>
+        </form>
+        <div class="filter-group" data-filter="type" role="group" aria-label="Program type">
+          <span class="filter-label">Type</span>
+          <button type="button" class="chip" data-value="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-value="career" aria-pressed="false">Career programs</button>
+          <button type="button" class="chip" data-value="masterclass" aria-pressed="false">Master classes</button>
+          <button type="button" class="chip" data-value="project" aria-pressed="false">Projects</button>
+        </div>
+        <div class="filter-group" data-filter="audience" role="group" aria-label="Audience">
+          <span class="filter-label">For</span>
+          <button type="button" class="chip" data-value="all" aria-pressed="true">Everyone</button>
+          <button type="button" class="chip" data-value="students" aria-pressed="false">Students &amp; freshers</button>
+          <button type="button" class="chip" data-value="professionals" aria-pressed="false">Working professionals</button>
+        </div>
+        <div class="filter-group" data-filter="domain" role="group" aria-label="Domain">
+          <span class="filter-label">Domain</span>
+          <button type="button" class="chip" data-value="all" aria-pressed="true">All</button>
+        </div>
+      </div>
+
+      <div class="catalog-status">
+        <p data-catalog-count role="status" aria-live="polite" style="margin:0"></p>
+        <button type="button" class="link-button" data-catalog-reset hidden>Clear filters</button>
+      </div>
+
+      <div class="course-grid" data-catalog-grid></div>
+      <noscript><p class="grid-empty">Please enable JavaScript to browse and filter the catalog.</p></noscript>
+    </section>
+
+    <section class="container section--tight" aria-labelledby="help-title" style="padding-top:0">
+      <div class="panel" data-reveal style="flex-direction:row;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:20px">
+        <div>
+          <h2 id="help-title" style="font-size:clamp(1.4rem,2.4vw,1.9rem);margin-bottom:6px">Not sure which program fits you?</h2>
+          <p style="margin:0;color:var(--text-dim)">Book a free counselling call — we’ll recommend a track based on your background and goals.</p>
+        </div>
+        <a class="btn btn-primary btn-lg" href="index.html#contact" style="margin-top:0">Book free counselling <i data-icon="arrow-right"></i></a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a class="brand" href="index.html" aria-label="SiliconPath Academy — home">
+          <svg class="brand-logo" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <defs><linearGradient id="lg-f" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#22d3ee"/><stop offset="1" stop-color="#a78bfa"/></linearGradient></defs>
+            <path d="M14 2.5v4M20 2.5v4M26 2.5v4M14 33.5v4M20 33.5v4M26 33.5v4M2.5 14h4M2.5 20h4M2.5 26h4M33.5 14h4M33.5 20h4M33.5 26h4" stroke="#f5c96b" stroke-width="2" stroke-linecap="round"/>
+            <rect x="7" y="7" width="26" height="26" rx="6" fill="#0b1430" stroke="url(#lg-f)" stroke-width="1.8"/>
+            <path class="brand-trace" d="M13 25h6V15h8" fill="none" stroke="url(#lg-f)" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/>
+            <circle cx="13" cy="25" r="2.4" fill="#22d3ee"/><circle cx="27" cy="15" r="2.4" fill="#a78bfa"/>
+          </svg>
+          <span class="brand-text"><span class="brand-name">Silicon<span>Path</span></span><span class="brand-tag">Academy</span></span>
+        </a>
+        <p>Industry-aligned VLSI training in RTL design, verification, physical design, DFT, analog layout and FPGA — for students and working engineers.</p>
+        <ul class="footer-social" data-social></ul>
+      </div>
+      <nav aria-label="Programs">
+        <h3>Programs</h3>
+        <ul>
+          <li><a href="courses.html?type=career">Career programs</a></li>
+          <li><a href="courses.html?type=masterclass">Master classes</a></li>
+          <li><a href="courses.html?type=project">Projects</a></li>
+          <li><a href="courses.html?audience=students">For students</a></li>
+          <li><a href="courses.html?audience=professionals">For professionals</a></li>
+        </ul>
+      </nav>
+      <nav aria-label="Explore">
+        <h3>Explore</h3>
+        <ul>
+          <li><a href="index.html#flow">Design flow</a></li>
+          <li><a href="index.html#path">Learning path</a></li>
+          <li><a href="index.html#teams">For teams</a></li>
+          <li><a href="index.html#faq">FAQ</a></li>
+        </ul>
+      </nav>
+      <div>
+        <h3>Contact</h3>
+        <ul class="footer-contact" data-footer-contact data-form-link="index.html#contact"></ul>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <p>© <span data-year>2026</span> SiliconPath Academy. All rights reserved.</p>
+      <p class="mono">// from logic gates to tape-out</p>
+    </div>
+  </footer>
+</body>
+</html>
