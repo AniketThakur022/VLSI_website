@@ -2,27 +2,28 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
-  <script>
-    // GitHub Pages serves this page for every missing URL, at any depth (e.g. /VLSI_website/a/b/c).
-    // Point relative links and assets at the site root: "/<repo>/" on *.github.io, "/" on a custom domain.
-    (function () {
-      var seg = location.pathname.split('/');
-      var root = /\.github\.io$/i.test(location.hostname) && seg.length > 2 ? '/' + seg[1] + '/' : '/';
-      var base = document.createElement('base');
-      base.href = root;
-      document.head.appendChild(base);
-    })();
-  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Page not found — Spectrum VLSI</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#050b1a">
-  <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="assets/css/styles.css">
-  <script>document.documentElement.classList.add('js');</script>
-  <script src="assets/js/icons.js" defer></script>
-  <script src="assets/js/circuit-bg.js" defer></script>
-  <script src="assets/js/main.js" defer></script>
+  <script>
+    // GitHub Pages serves this page for every missing URL, at any depth (e.g. /VLSI_website/a/b/c).
+    // Work out the site root ("/<repo>/" on *.github.io, "/" on a custom domain) and load every asset
+    // from it. The tags are written by script so the browser never pre-fetches them from a wrong path.
+    (function () {
+      var seg = location.pathname.split('/');
+      var root = /\.github\.io$/i.test(location.hostname) && seg.length > 2 ? '/' + seg[1] + '/' : '/';
+      document.documentElement.classList.add('js');
+      document.write(
+        '<base href="' + root + '">' +
+        '<link rel="icon" href="' + root + 'assets/img/favicon.svg" type="image/svg+xml">' +
+        '<link rel="stylesheet" href="' + root + 'assets/css/styles.css">' +
+        '<script src="' + root + 'assets/js/icons.js" defer><\/script>' +
+        '<script src="' + root + 'assets/js/circuit-bg.js" defer><\/script>' +
+        '<script src="' + root + 'assets/js/main.js" defer><\/script>');
+    })();
+  </script>
+  <noscript><link rel="stylesheet" href="assets/css/styles.css"></noscript>
 </head>
 <body data-page="404">
   <canvas id="circuit-bg" aria-hidden="true"></canvas>
