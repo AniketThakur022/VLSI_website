@@ -32,6 +32,11 @@
     return '<span class="level level--' + (LEVEL_N[level] || 1) + '"><span class="level-bars" aria-hidden="true"><i></i><i></i><i></i></span>' +
       esc(level) + '</span>';
   }
+  function addHead(tag, attrs) {
+    var el = document.createElement(tag);
+    Object.keys(attrs).forEach(function (k) { el.setAttribute(k, attrs[k]); });
+    document.head.appendChild(el);
+  }
   function topicCount(c) { return c.modules.reduce(function (n, m) { return n + m.topics.length; }, 0); }
 
   function cardHtml(c, i) {
@@ -211,6 +216,8 @@
 
     if (!c) {
       document.title = 'Program not found — ' + BRAND;
+      // Static hosting returns HTTP 200 for any query string, so tell search engines not to index this.
+      addHead('meta', { name: 'robots', content: 'noindex' });
       root.innerHTML =
         '<section class="not-found container">' +
         '<p class="eyebrow">404 · program not found</p>' +
@@ -225,6 +232,13 @@
     document.title = c.title + ' — ' + BRAND;
     var md = document.querySelector('meta[name="description"]');
     if (md) md.setAttribute('content', c.tagline);
+    if (CFG.siteUrl) {
+      var canonical = CFG.siteUrl + 'course.html?c=' + encodeURIComponent(c.slug);
+      addHead('link', { rel: 'canonical', href: canonical });
+      addHead('meta', { property: 'og:url', content: canonical });
+      addHead('meta', { property: 'og:title', content: c.title + ' — ' + BRAND });
+      addHead('meta', { property: 'og:description', content: c.tagline });
+    }
 
     var facts = [['Level', c.level], ['Program type', type.label], ['Domain', domainText(c)]];
     if (c.format) facts.push(['Format', c.format]);

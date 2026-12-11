@@ -64,9 +64,34 @@
     document.addEventListener('keydown', function (e) {
       if (e.key === 'Escape' && nav.classList.contains('is-open')) { setOpen(false); toggle.focus(); }
     });
-    var desktop = window.matchMedia('(min-width: 981px)');
+    var desktop = window.matchMedia('(min-width: 1081px)');
     var onBp = function (e) { if (e.matches) setOpen(false); };
     if (desktop.addEventListener) desktop.addEventListener('change', onBp); else desktop.addListener(onBp);
+  }
+
+  /* ------------------------------------------------------------ light / dark theme */
+  // The theme is applied before first paint by a small inline script in each page's <head>
+  // (stored choice, default dark). This wires up the header button and keeps it in sync.
+  function setupTheme() {
+    var root = document.documentElement;
+    var buttons = $$('[data-theme-toggle]');
+    var meta = $('meta[name="theme-color"]');
+    function apply(theme, persist) {
+      root.setAttribute('data-theme', theme);
+      if (meta) meta.setAttribute('content', theme === 'light' ? '#f4f7fc' : '#050b1a');
+      var label = theme === 'light' ? 'Switch to dark theme' : 'Switch to light theme';
+      buttons.forEach(function (b) { b.setAttribute('aria-label', label); b.setAttribute('title', label); });
+      if (persist) {
+        try { localStorage.setItem('sv-theme', theme); } catch (e) { /* storage blocked: theme lasts for this page only */ }
+        window.dispatchEvent(new CustomEvent('sv-themechange', { detail: theme }));
+      }
+    }
+    apply(root.getAttribute('data-theme') === 'light' ? 'light' : 'dark', false);
+    buttons.forEach(function (b) {
+      b.addEventListener('click', function () {
+        apply(root.getAttribute('data-theme') === 'light' ? 'dark' : 'light', true);
+      });
+    });
   }
 
   /* Highlight the nav link of the section currently in view (home page). */
@@ -293,6 +318,7 @@
   function init() {
     if (window.SPIcons) window.SPIcons.hydrate(document);
     $$('[data-year]').forEach(function (el) { el.textContent = String(new Date().getFullYear()); });
+    setupTheme();
     setupHeader();
     setupScrollspy();
     renderContacts();

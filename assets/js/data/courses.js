@@ -21,7 +21,7 @@ window.COURSE_CATALOG = {
     career: {
       label: 'Career program',
       plural: 'Career programs',
-      blurb: 'In-depth, job-oriented programs that take you from fundamentals to a specialisation, with labs and portfolio projects.'
+      blurb: 'In-depth, job-oriented programs that take you from fundamentals to a specialization, with labs and portfolio projects.'
     },
     masterclass: {
       label: 'Master class',
@@ -63,7 +63,7 @@ window.COURSE_CATALOG = {
       audience: ['students'],
       icon: 'gate',
       tagline: 'Digital electronics, CMOS and Verilog from first principles — the launchpad for every VLSI track.',
-      summary: 'A structured on-ramp for students and freshers. Rebuild your digital-electronics fundamentals, understand how CMOS transistors become logic gates, write your first synthesizable Verilog, and learn the complete chip design flow so you can choose a specialisation with confidence.',
+      summary: 'A structured on-ramp for students and freshers. Rebuild your digital-electronics fundamentals, understand how CMOS transistors become logic gates, write your first synthesizable Verilog, and learn the complete chip design flow so you can choose a specialization with confidence.',
       outcomes: [
         'Analyse and design combinational and sequential logic',
         'Explain CMOS inverter operation, noise margins and propagation delay',
@@ -72,7 +72,7 @@ window.COURSE_CATALOG = {
         'Work confidently with Linux, a code editor, a simulator and waveforms'
       ],
       modules: [
-        { title: 'Number systems & Boolean algebra', topics: ['Binary, hex & two’s complement', 'Boolean laws & De Morgan’s theorems', 'K-maps & logic minimisation', 'Universal gates'] },
+        { title: 'Number systems & Boolean algebra', topics: ['Binary, hex & two’s complement', 'Boolean laws & De Morgan’s theorems', 'K-maps & logic minimization', 'Universal gates'] },
         { title: 'Combinational logic', topics: ['Adders & subtractors (ripple, carry-lookahead)', 'Multiplexers, decoders & encoders', 'Comparators & parity', 'Hazards & glitches'] },
         { title: 'Sequential logic', topics: ['Latches vs flip-flops', 'Setup, hold & clock-to-Q', 'Counters & shift registers', 'FSM design: Moore & Mealy'] },
         { title: 'CMOS fundamentals', topics: ['MOSFET operation & regions', 'CMOS inverter VTC & noise margins', 'Static CMOS gates & sizing', 'Dynamic, short-circuit & leakage power'] },
@@ -82,7 +82,7 @@ window.COURSE_CATALOG = {
       ],
       projects: ['Traffic-light controller FSM in Verilog', '8-bit ALU with a self-checking testbench'],
       skills: ['Digital logic', 'CMOS', 'Verilog', 'Linux', 'Git', 'Waveform debug'],
-      roles: ['Prepares you for every VLSI specialisation track'],
+      roles: ['Prepares you for every VLSI specialization track'],
       prerequisites: 'Basic electronics from an ECE/EEE/EIE (or related) curriculum. No prior VLSI experience needed.',
       format: null, duration: null, nextBatch: null, fee: null
     },
@@ -112,7 +112,7 @@ window.COURSE_CATALOG = {
         { title: 'Lint, synthesis & timing awareness', topics: ['Lint rules & common violations', 'Logic synthesis & SDC basics', 'Reading timing & area reports', 'RTL fixes for timing closure'] },
         { title: 'Low-power RTL', topics: ['Clock gating', 'Operand isolation', 'Power-aware coding', 'Introduction to UPF'] }
       ],
-      projects: ['APB-based UART with programmable baud rate', 'Parameterised asynchronous FIFO with gray-code pointers', 'Round-robin arbiter for a multi-master bus'],
+      projects: ['APB-based UART with programmable baud rate', 'Parameterized asynchronous FIFO with gray-code pointers', 'Round-robin arbiter for a multi-master bus'],
       skills: ['Verilog', 'SystemVerilog', 'AMBA APB/AXI', 'CDC', 'Lint', 'SDC', 'Synthesis'],
       roles: ['RTL Design Engineer', 'Design Integration Engineer', 'SoC Design Engineer'],
       prerequisites: 'Digital electronics and basic Verilog (or the VLSI Foundations program).',
@@ -138,7 +138,7 @@ window.COURSE_CATALOG = {
       modules: [
         { title: 'Verification fundamentals', topics: ['Verification planning & test plans', 'Directed vs constrained-random', 'Coverage-driven verification', 'Self-checking testbenches'] },
         { title: 'SystemVerilog for verification', topics: ['Data types, arrays & queues', 'Classes, inheritance & polymorphism', 'Randomization & constraints', 'Interfaces, clocking blocks & modports'] },
-        { title: 'Testbench architecture', topics: ['Transactions, generators & drivers', 'Monitors & scoreboards', 'Mailboxes, events & synchronisation', 'A layered testbench in plain SV'] },
+        { title: 'Testbench architecture', topics: ['Transactions, generators & drivers', 'Monitors & scoreboards', 'Mailboxes, events & synchronization', 'A layered testbench in plain SV'] },
         { title: 'Functional coverage & assertions', topics: ['Covergroups, coverpoints & crosses', 'Coverage closure strategy', 'Immediate & concurrent assertions', 'Sequences, properties & bind'] },
         { title: 'UVM essentials', topics: ['Class hierarchy & phases', 'Factory & configuration database', 'TLM ports & analysis exports', 'Reporting & messaging'] },
         { title: 'Building UVM environments', topics: ['Agents, drivers, sequencers & monitors', 'Sequences & virtual sequences', 'Scoreboards & reference models', 'Register abstraction layer (RAL) intro'] },
@@ -169,7 +169,7 @@ window.COURSE_CATALOG = {
       ],
       modules: [
         { title: 'Inputs & libraries', topics: ['Standard cells & Liberty timing models', 'LEF/DEF & technology files', 'Netlists & SDC constraints', 'Design import & sanity checks'] },
-        { title: 'Floorplanning', topics: ['Die/core sizing & utilisation', 'Macro placement guidelines', 'IO placement & blockages', 'Power planning: rings, straps & rails'] },
+        { title: 'Floorplanning', topics: ['Die/core sizing & utilization', 'Macro placement guidelines', 'IO placement & blockages', 'Power planning: rings, straps & rails'] },
         { title: 'Placement', topics: ['Global & detailed placement', 'Congestion analysis', 'Timing-driven placement', 'Scan-chain reordering'] },
         { title: 'Clock tree synthesis', topics: ['Skew, latency & transition targets', 'Clock tree structures & buffering', 'Useful skew', 'Clock gating & multi-clock designs'] },
         { title: 'Routing', topics: ['Global & detailed routing', 'Crosstalk & signal integrity', 'Antenna effects & fixes', 'DRC-aware routing'] },
@@ -267,11 +267,11 @@ window.COURSE_CATALOG = {
         { title: 'Feedback & stability', topics: ['Feedback theory', 'Frequency response, poles & zeros', 'Phase margin & compensation', 'Common-mode feedback'] },
         { title: 'Noise & mismatch', topics: ['Thermal & flicker noise', 'Noise analysis of circuits', 'Mismatch & offset', 'Monte Carlo simulation'] },
         { title: 'References & comparators', topics: ['Current references', 'Bandgap voltage reference', 'Comparators & latches', 'LDO basics'] },
-        { title: 'Data converters overview', topics: ['Sampling & quantisation', 'DAC architectures', 'SAR & pipelined ADCs', 'SNR, ENOB, INL & DNL'] }
+        { title: 'Data converters overview', topics: ['Sampling & quantization', 'DAC architectures', 'SAR & pipelined ADCs', 'SNR, ENOB, INL & DNL'] }
       ],
       projects: ['Two-stage Miller-compensated op-amp across PVT', 'Bandgap reference with temperature-coefficient analysis', 'Dynamic comparator for a SAR ADC'],
       skills: ['Transistor sizing', 'SPICE simulation', 'Stability', 'Noise analysis', 'PVT & Monte Carlo', 'Bandgap/LDO'],
-      roles: ['Analog Design Engineer', 'Mixed-Signal Design Engineer', 'Characterisation Engineer'],
+      roles: ['Analog Design Engineer', 'Mixed-Signal Design Engineer', 'Characterization Engineer'],
       prerequisites: 'Analog electronics and network-theory fundamentals.',
       format: null, duration: null, nextBatch: null, fee: null
     },
@@ -294,9 +294,9 @@ window.COURSE_CATALOG = {
       ],
       modules: [
         { title: 'FPGA architecture', topics: ['LUTs, slices & CLBs', 'Block RAM & DSP blocks', 'Clocking resources: PLLs & MMCMs', 'IO standards'] },
-        { title: 'Design flow', topics: ['RTL coding for FPGAs', 'Synthesis & implementation', 'Bitstream & device programming', 'Utilisation & timing reports'] },
+        { title: 'Design flow', topics: ['RTL coding for FPGAs', 'Synthesis & implementation', 'Bitstream & device programming', 'Utilization & timing reports'] },
         { title: 'Constraints & timing', topics: ['Clocks & generated clocks', 'IO constraints', 'False & multicycle paths', 'Timing-closure techniques'] },
-        { title: 'Interfaces', topics: ['UART, SPI & I²C controllers', 'VGA/HDMI basics', 'Memory interfaces overview', 'Debouncing & synchronisation'] },
+        { title: 'Interfaces', topics: ['UART, SPI & I²C controllers', 'VGA/HDMI basics', 'Memory interfaces overview', 'Debouncing & synchronization'] },
         { title: 'Debug & verification', topics: ['Simulation-first workflow', 'Integrated logic analysers', 'Hardware–software co-debug', 'Common pitfalls'] },
         { title: 'Systems on FPGA', topics: ['Soft-core processors', 'Memory-mapped peripherals', 'High-level synthesis overview', 'Prototyping ASICs on FPGA'] }
       ],
@@ -351,7 +351,7 @@ window.COURSE_CATALOG = {
       outcomes: [
         'Architect reusable, configurable UVM environments',
         'Use virtual sequences, sequence libraries and layering',
-        'Integrate and customise the UVM register layer',
+        'Integrate and customize the UVM register layer',
         'Use callbacks, factory overrides and objections correctly',
         'Scale verification from block level to SoC level'
       ],
@@ -359,7 +359,7 @@ window.COURSE_CATALOG = {
         { title: 'UVM internals', topics: ['Phasing & objections in depth', 'Factory overrides', 'Configuration-database patterns', 'Reporting & verbosity control'] },
         { title: 'Advanced stimulus', topics: ['Virtual sequencers & sequences', 'Sequence arbitration & priority', 'Layered protocols', 'Response handling'] },
         { title: 'Register abstraction layer', topics: ['Register models & adapters', 'Explicit & implicit prediction', 'Built-in register sequences', 'Backdoor access'] },
-        { title: 'Reuse & scalability', topics: ['Callbacks', 'Parameterised components', 'Block-to-SoC reuse', 'Coding guidelines & reviews'] },
+        { title: 'Reuse & scalability', topics: ['Callbacks', 'Parameterized components', 'Block-to-SoC reuse', 'Coding guidelines & reviews'] },
         { title: 'Coverage & sign-off', topics: ['Coverage models from the verification plan', 'Regression management', 'Closure metrics & reporting'] }
       ],
       projects: ['Reusable multi-agent environment with virtual sequences', 'RAL integration with a predictor and built-in sequences'],
@@ -410,7 +410,7 @@ window.COURSE_CATALOG = {
       summary: 'Standard RTL simulation does not model metastability, so clock- and reset-domain crossing bugs can slip through to late stages. Learn the structural verification methods used to find them early.',
       outcomes: [
         'Explain metastability and synchronizer MTBF',
-        'Choose the right synchronisation scheme for each crossing',
+        'Choose the right synchronization scheme for each crossing',
         'Identify reconvergence, glitch and data-coherency issues',
         'Analyse reset-domain crossings',
         'Set up lint and structural checks and triage the results'
@@ -452,7 +452,7 @@ window.COURSE_CATALOG = {
         { title: 'Python for VLSI', topics: ['Python fundamentals', 'Regex & file parsing', 'Generating CSV/Excel reports', 'Automating regressions'] },
         { title: 'Engineering workflow', topics: ['Git for hardware projects', 'Makefiles', 'Reproducible flows', 'Code-review practices'] }
       ],
-      projects: ['Timing-report parser that summarises the worst paths', 'Regression runner with a pass/fail summary'],
+      projects: ['Timing-report parser that summarizes the worst paths', 'Regression runner with a pass/fail summary'],
       skills: ['Linux', 'Bash', 'TCL', 'Python', 'Regex', 'Git', 'Make'],
       roles: ['Useful in every VLSI role', 'CAD / Flow Engineer'],
       prerequisites: 'None — beginner friendly.',
@@ -526,7 +526,7 @@ window.COURSE_CATALOG = {
       level: 'Intermediate',
       audience: ['students'],
       icon: 'fifo',
-      tagline: 'Design, verify and constrain a parameterised asynchronous FIFO — a classic interview topic, done properly.',
+      tagline: 'Design, verify and constrain a parameterized asynchronous FIFO — a classic interview topic, done properly.',
       summary: 'A compact project that packs many core skills into a single block: gray-code pointers, synchronizers, full/empty generation, verification and constraints.',
       outcomes: [
         'Design gray-code pointer logic and synchronizers',
@@ -535,11 +535,11 @@ window.COURSE_CATALOG = {
         'Write constraints for the clock-domain crossing'
       ],
       modules: [
-        { title: 'Design', topics: ['FIFO depth calculation', 'Binary-to-gray conversion', 'Pointer synchronisation', 'Full & empty logic'] },
+        { title: 'Design', topics: ['FIFO depth calculation', 'Binary-to-gray conversion', 'Pointer synchronization', 'Full & empty logic'] },
         { title: 'Verification', topics: ['Testbench with independent clocks', 'Assertions for overflow & underflow', 'Corner cases'] },
         { title: 'Constraints & review', topics: ['CDC constraints', 'Lint & design review', 'Documentation'] }
       ],
-      projects: ['Parameterised async FIFO RTL', 'Self-checking testbench with SVA', 'Design document'],
+      projects: ['Parameterized async FIFO RTL', 'Self-checking testbench with SVA', 'Design document'],
       skills: ['CDC', 'Gray code', 'Verilog', 'SVA', 'FIFO depth calculation'],
       roles: ['RTL Design Engineer', 'Design Verification Engineer'],
       prerequisites: 'Verilog and sequential-logic fundamentals.',

@@ -7,7 +7,9 @@
   <meta name="description" content="Browse VLSI career programs, master classes and portfolio projects: RTL design, design verification with UVM, physical design, STA, DFT, analog layout, FPGA and scripting.">
   <meta name="theme-color" content="#050b1a">
   <meta property="og:site_name" content="Spectrum VLSI">
+  <link rel="canonical" href="https://aniketthakur022.github.io/VLSI_website/courses.html">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aniketthakur022.github.io/VLSI_website/courses.html">
   <meta property="og:title" content="All VLSI courses — Spectrum VLSI">
   <meta property="og:description" content="Career programs, master classes and portfolio projects across the chip design flow.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -15,7 +17,8 @@
   <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script>(function (d) { d.classList.add('js'); var t; try { t = localStorage.getItem('sv-theme'); } catch (e) {}
+    d.setAttribute('data-theme', t === 'light' ? 'light' : 'dark'); })(document.documentElement);</script>
   <script src="assets/js/site-config.js" defer></script>
   <script src="assets/js/data/courses.js" defer></script>
   <script src="assets/js/icons.js" defer></script>
@@ -49,9 +52,14 @@
         </ul>
         <a class="btn btn-primary btn-sm" href="index.html#contact">Book free counselling</a>
       </nav>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+          <i data-icon="sun" class="theme-icon theme-icon--sun"></i><i data-icon="moon" class="theme-icon theme-icon--moon"></i>
+        </button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -61,7 +69,7 @@
         <nav aria-label="Breadcrumb"><ol class="breadcrumb"><li><a href="index.html">Home</a></li><li aria-current="page">Courses</li></ol></nav>
         <p class="eyebrow" data-reveal>Catalog</p>
         <h1 id="page-title" data-reveal>Programs &amp; <span class="text-grad">courses</span></h1>
-        <p class="section-lead" data-reveal>Career programs for a complete specialisation, master classes for one advanced skill, and guided projects for your portfolio. Filter by who you are and the domain you want to work in.</p>
+        <p class="section-lead" data-reveal>Career programs for a complete specialization, master classes for one advanced skill, and guided projects for your portfolio. Filter by who you are and the domain you want to work in.</p>
       </div>
     </section>
 

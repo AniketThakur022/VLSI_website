@@ -31,24 +31,59 @@
   // [position across the width, amount of circuit removed]
   var FADE = [[0, 0], [0.05, 0], [0.22, 0.55], [0.78, 0.55], [0.95, 0], [1, 0]];
 
-  var COL = {
-    grid: 'rgba(130, 160, 255, 0.075)',
-    block: 'rgba(120, 150, 255, 0.075)',
-    blockLabel: 'rgba(150, 175, 230, 0.2)',
-    cellRow: 'rgba(110, 140, 255, 0.05)',
-    trace: 'rgba(96, 156, 255, 0.17)',
-    traceAlt: 'rgba(160, 125, 255, 0.15)',
-    via: 'rgba(125, 205, 255, 0.38)',
-    viaFill: '#060d22',
-    comp: 'rgba(135, 175, 255, 0.27)',
-    compFill: 'rgba(9, 18, 42, 0.92)',
-    pin: 'rgba(245, 201, 107, 0.36)',
-    label: 'rgba(160, 185, 235, 0.32)'
+  // Palettes for the two site themes (html[data-theme="dark" | "light"]).
+  var THEMES = {
+    dark: {
+      col: {
+        grid: 'rgba(130, 160, 255, 0.075)',
+        block: 'rgba(120, 150, 255, 0.075)',
+        blockLabel: 'rgba(150, 175, 230, 0.2)',
+        cellRow: 'rgba(110, 140, 255, 0.05)',
+        trace: 'rgba(96, 156, 255, 0.17)',
+        traceAlt: 'rgba(160, 125, 255, 0.15)',
+        via: 'rgba(125, 205, 255, 0.38)',
+        viaFill: '#060d22',
+        comp: 'rgba(135, 175, 255, 0.27)',
+        compFill: 'rgba(9, 18, 42, 0.92)',
+        pin: 'rgba(245, 201, 107, 0.36)',
+        label: 'rgba(160, 185, 235, 0.32)'
+      },
+      pulse: [[34, 211, 238], [34, 211, 238], [56, 189, 248], [167, 139, 250], [245, 201, 107], [52, 211, 153]],
+      bg: ['#040a1a', '#050b1c'],
+      blobs: ['rgba(37, 99, 235, 0.17)', 'rgba(124, 58, 237, 0.13)', 'rgba(8, 145, 178, 0.11)'],
+      glow: 'lighter',        // additive light on a dark board
+      spot: 'rgba(34, 211, 238, 0.05)',
+      spriteCore: 'rgba(255,255,255,1)'
+    },
+    light: {
+      col: {
+        grid: 'rgba(30, 58, 138, 0.1)',
+        block: 'rgba(30, 64, 175, 0.13)',
+        blockLabel: 'rgba(30, 58, 138, 0.3)',
+        cellRow: 'rgba(37, 99, 235, 0.06)',
+        trace: 'rgba(37, 99, 235, 0.2)',
+        traceAlt: 'rgba(124, 58, 237, 0.17)',
+        via: 'rgba(14, 116, 144, 0.5)',
+        viaFill: '#f6f8fc',
+        comp: 'rgba(30, 58, 138, 0.3)',
+        compFill: 'rgba(240, 244, 251, 0.94)',   // background tone: parts read as outlines, not white blobs
+        pin: 'rgba(180, 120, 30, 0.5)',
+        label: 'rgba(30, 58, 138, 0.4)'
+      },
+      pulse: [[8, 145, 178], [8, 145, 178], [2, 132, 199], [124, 58, 237], [217, 119, 6], [5, 150, 105]],
+      bg: ['#f6f8fc', '#edf1f9'],
+      blobs: ['rgba(59, 130, 246, 0.1)', 'rgba(139, 92, 246, 0.08)', 'rgba(6, 182, 212, 0.08)'],
+      glow: 'source-over',    // additive blending would vanish on white
+      spot: 'rgba(14, 116, 144, 0.05)',
+      spriteCore: null
+    }
   };
-  var PULSE_RGB = [
-    [34, 211, 238], [34, 211, 238], [56, 189, 248],
-    [167, 139, 250], [245, 201, 107], [52, 211, 153]
-  ];
+  var themeName = 'dark', T = THEMES.dark, COL = T.col, PULSE_RGB = T.pulse;
+  function readTheme() {
+    themeName = document.documentElement.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
+    T = THEMES[themeName]; COL = T.col; PULSE_RGB = T.pulse;
+  }
+  readTheme();
   var GATE_KINDS = ['and', 'nand', 'or', 'nor', 'xor', 'not', 'and', 'or'];
   var BLOCK_NAMES = ['CPU_CORE0', 'CPU_CORE1', 'DDR_PHY', 'PCIE_CTRL', 'SRAM_BANK', 'NOC_ROUTER',
     'GPU_SLICE', 'AES_ENGINE', 'USB3_PHY', 'DSP_CLUSTER', 'PLL_CLKGEN', 'GPIO_RING', 'NPU_TILE', 'L2_CACHE'];
@@ -64,7 +99,7 @@
   var SPOT_R = 190;
   var sprites = [];
   var traces = [], comps = [], vias = [], pulses = [], flashes = [];
-  var scrollFrac = 0;
+  var scrollFrac = 0, farSeed = 1;
   var pointer = { x: -9999, y: -9999, active: false, lastSpawn: 0 };
   var running = false, rafId = 0, lastT = 0, acc = 0, lowPower = false;
 
@@ -488,13 +523,23 @@
     farCanvas.height = Math.round(GH * dpr);
     var g = farCtx;
     g.setTransform(dpr, 0, 0, dpr, 0, 0);
+    // Seeded so a theme switch repaints the same floorplan instead of a new random one.
+    var seed = farSeed;
+    var rnd = function () {
+      seed = (seed + 0x6D2B79F5) | 0;
+      var t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
+      t = (t + Math.imul(t ^ (t >>> 7), 61 | t)) ^ t;
+      return ((t ^ (t >>> 14)) >>> 0) / 4294967296;
+    };
+    var rand = function (a, b) { return a + rnd() * (b - a); };
+    var chance = function (p) { return rnd() < p; };
     var lg = g.createLinearGradient(0, 0, 0, GH);
-    lg.addColorStop(0, '#040a1a'); lg.addColorStop(1, '#050b1c');
+    lg.addColorStop(0, T.bg[0]); lg.addColorStop(1, T.bg[1]);
     g.fillStyle = lg; g.fillRect(0, 0, W, GH);
     var big = Math.max(W, GH);
-    glowBlob(g, W * 0.85, GH * 0.04, big * 0.55, 'rgba(37, 99, 235, 0.17)');
-    glowBlob(g, W * 0.04, GH * 0.5, big * 0.5, 'rgba(124, 58, 237, 0.13)');
-    glowBlob(g, W * 0.62, GH * 0.98, big * 0.45, 'rgba(8, 145, 178, 0.11)');
+    glowBlob(g, W * 0.85, GH * 0.04, big * 0.55, T.blobs[0]);
+    glowBlob(g, W * 0.04, GH * 0.5, big * 0.5, T.blobs[1]);
+    glowBlob(g, W * 0.62, GH * 0.98, big * 0.45, T.blobs[2]);
 
     // dot grid (routing tracks)
     g.fillStyle = COL.grid;
@@ -513,7 +558,7 @@
       g.strokeRect(bx + 0.5, by + 0.5, bw, bh);
       g.restore();
       g.font = MONO; g.fillStyle = COL.blockLabel; g.textAlign = 'left'; g.textBaseline = 'top';
-      g.fillText(names.splice(Math.floor(Math.random() * names.length), 1)[0] || 'BLOCK', bx + 8, by + 7);
+      g.fillText(names.splice(Math.floor(rnd() * names.length), 1)[0] || 'BLOCK', bx + 8, by + 7);
       // standard-cell rows
       if (chance(0.75)) {
         g.fillStyle = COL.cellRow;
@@ -580,9 +625,9 @@
       var s = document.createElement('canvas'), size = 64;
       s.width = s.height = size;
       var g = s.getContext('2d'), gr = g.createRadialGradient(32, 32, 0, 32, 32, 32);
-      gr.addColorStop(0, 'rgba(255,255,255,1)');
+      gr.addColorStop(0, T.spriteCore || rgba(rgb, 1));
       gr.addColorStop(0.12, rgba(rgb, 0.95));
-      gr.addColorStop(0.38, rgba(rgb, 0.32));
+      gr.addColorStop(0.38, rgba(rgb, T.spriteCore ? 0.32 : 0.4));
       gr.addColorStop(1, rgba(rgb, 0));
       g.fillStyle = gr; g.fillRect(0, 0, size, size);
       return s;
@@ -716,17 +761,17 @@
       var sg = spotCtx.createRadialGradient(size / 2, size / 2, 0, size / 2, size / 2, size / 2);
       sg.addColorStop(0, 'rgba(0,0,0,1)'); sg.addColorStop(1, 'rgba(0,0,0,0)');
       spotCtx.fillStyle = sg; spotCtx.fillRect(0, 0, size, size);
-      ctx.globalCompositeOperation = 'lighter';
+      ctx.globalCompositeOperation = T.glow;
       ctx.drawImage(spotCanvas, pointer.x - SPOT_R, pointer.y - SPOT_R, SPOT_R * 2, SPOT_R * 2);
       ctx.globalAlpha = 0.5;
       ctx.drawImage(spotCanvas, pointer.x - SPOT_R, pointer.y - SPOT_R, SPOT_R * 2, SPOT_R * 2);
       ctx.globalAlpha = 1;
-      glowBlob(ctx, pointer.x, pointer.y, SPOT_R * 1.1, 'rgba(34, 211, 238, 0.05)');
+      glowBlob(ctx, pointer.x, pointer.y, SPOT_R * 1.1, T.spot);
     }
 
     ctx.save();
     ctx.translate(0, offNear);
-    ctx.globalCompositeOperation = 'lighter';
+    ctx.globalCompositeOperation = T.glow;
     ctx.lineCap = 'round'; ctx.lineJoin = 'round';
 
     for (i = 0; i < comps.length; i++) {
@@ -777,7 +822,9 @@
     var dt = (t - lastT) / 1000;
     lastT = t;
     if (dt > 0.1) dt = 0.1;
-    if (lowPower) { acc += dt; if (acc < 1 / 30) return; dt = acc; acc = 0; }
+    // ~30 fps on low-power devices. The small tolerance matters: two 60 Hz frames add up to
+    // 33.3 ms, often a hair under 1/30 s, which would otherwise skip to every third frame (~20 fps).
+    if (lowPower) { acc += dt; if (acc < 1 / 30 - 0.004) return; dt = acc; acc = 0; }
     update(dt);
     draw(false);
   }
@@ -797,6 +844,7 @@
     rows = Math.ceil(GH / CELL) + 1;
     occ = new Uint8Array(cols * rows);
     traces = []; comps = []; vias = [];
+    farSeed = (Math.random() * 4294967296) >>> 0;
     placeComponents();
     routeAll();
     renderFar();
@@ -850,6 +898,16 @@
     if (reduceQuery.addEventListener) reduceQuery.addEventListener('change', onMotionChange);
     else if (reduceQuery.addListener) reduceQuery.addListener(onMotionChange);
   }
+
+  // Repaint the same circuit in the other palette when the visitor switches theme (see main.js).
+  window.addEventListener('sv-themechange', function () {
+    readTheme();
+    makeSprites();
+    if (!W) return;
+    renderFar();
+    renderNear();
+    if (reduceMotion) draw(true); else if (!running) draw(false);
+  });
 
   makeSprites();
   resize(true);

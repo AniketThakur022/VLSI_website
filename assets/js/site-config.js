@@ -7,9 +7,16 @@
  * After editing, reload the page — no build step is needed.
  */
 window.SITE_CONFIG = {
-  // Short brand (page titles) and registered company name (copyright, consent text, structured data).
+  // Used by course pages only: brandName in their <title>, legalName in their structured data.
+  // Everywhere else the name is written into the HTML (titles, logo, footer, consent sentence) -
+  // see "Customize > Brand" in README.md before renaming.
   brandName: 'Spectrum VLSI',
   legalName: 'Spectrum VLSI Pvt Ltd',
+
+  // Public address of the live site (GitHub Pages). Used for canonical links on course pages.
+  // If you move to a custom domain, update this, the canonical/og:url tags in index.html and
+  // courses.html, sitemap.xml and the /VLSI_website/ paths in 404.html (see README).
+  siteUrl: 'https://aniketthakur022.github.io/VLSI_website/',
 
   // ---- Contact details (shown in the contact section + footer). Leave '' to hide. ----
   contactEmail: '',      // e.g. 'admissions@example.com'

@@ -7,7 +7,9 @@
   <meta name="description" content="Spectrum VLSI Pvt Ltd offers industry-aligned VLSI training in RTL design, design verification (SystemVerilog & UVM), physical design, STA, DFT, analog layout and FPGA — for students and working engineers.">
   <meta name="theme-color" content="#050b1a">
   <meta property="og:site_name" content="Spectrum VLSI">
+  <link rel="canonical" href="https://aniketthakur022.github.io/VLSI_website/">
   <meta property="og:type" content="website">
+  <meta property="og:url" content="https://aniketthakur022.github.io/VLSI_website/">
   <meta property="og:title" content="Spectrum VLSI — From logic gates to tape-out">
   <meta property="og:description" content="Industry-aligned VLSI programs in RTL design, verification, physical design, DFT and analog layout.">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -15,7 +17,9 @@
   <link rel="preload" href="assets/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/jetbrains-mono-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/css/styles.css">
-  <script>document.documentElement.classList.add('js');</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "EducationalOrganization", "name": "Spectrum VLSI Pvt Ltd", "alternateName": "Spectrum VLSI", "url": "https://aniketthakur022.github.io/VLSI_website/", "logo": "https://aniketthakur022.github.io/VLSI_website/assets/img/favicon.svg", "description": "VLSI training in RTL design, design verification, physical design, DFT, analog layout and FPGA."}</script>
+  <script>(function (d) { d.classList.add('js'); var t; try { t = localStorage.getItem('sv-theme'); } catch (e) {}
+    d.setAttribute('data-theme', t === 'light' ? 'light' : 'dark'); })(document.documentElement);</script>
   <script src="assets/js/site-config.js" defer></script>
   <script src="assets/js/data/courses.js" defer></script>
   <script src="assets/js/icons.js" defer></script>
@@ -50,9 +54,14 @@
         </ul>
         <a class="btn btn-primary btn-sm" href="#contact">Book free counselling</a>
       </nav>
-      <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
-        <span></span><span></span><span></span>
-      </button>
+      <div class="header-actions">
+        <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch to light theme" title="Switch to light theme">
+          <i data-icon="sun" class="theme-icon theme-icon--sun"></i><i data-icon="moon" class="theme-icon theme-icon--moon"></i>
+        </button>
+        <button class="nav-toggle" type="button" aria-expanded="false" aria-controls="site-nav" aria-label="Open menu">
+          <span></span><span></span><span></span>
+        </button>
+      </div>
     </div>
   </header>
 
@@ -61,8 +70,7 @@
     <section class="hero" aria-labelledby="hero-title">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <p class="hero-eyebrow" data-reveal><span class="live-dot" aria-hidden="true"></span>VLSI training for students &amp; professionals</p>
-          <h1 class="hero-title" id="hero-title" data-reveal style="--delay:.08s">
+          <h1 class="hero-title" id="hero-title" data-reveal>
             <span class="line">From logic gates</span>
             <span class="line">to <span class="text-grad">tape-out.</span></span>
           </h1>
@@ -228,7 +236,7 @@
           <div>
             <p class="eyebrow">02 · Programs</p>
             <h2 id="programs-title">Programs for every stage of your career</h2>
-            <p class="section-lead">Start from zero, specialise in a domain, or sharpen one advanced skill — every program is built around hands-on work.</p>
+            <p class="section-lead">Start from zero, specialize in a domain, or sharpen one advanced skill — every program is built around hands-on work.</p>
           </div>
           <a class="btn btn-ghost" href="courses.html">Browse all courses <i data-icon="arrow-right"></i></a>
         </div>
@@ -238,7 +246,8 @@
           <button class="tab" role="tab" id="tab-project" data-type="project" aria-controls="program-panel" aria-selected="false" tabindex="-1">Projects <span class="count"></span></button>
         </div>
         <p class="tab-desc" data-tab-desc></p>
-        <div class="course-grid" id="program-panel" role="tabpanel" aria-labelledby="tab-career" data-program-grid></div>
+        <p class="rail-hint" aria-hidden="true">Swipe to see all <i data-icon="arrow-right"></i></p>
+        <div class="course-grid course-grid--rail" id="program-panel" role="tabpanel" aria-labelledby="tab-career" data-program-grid></div>
         <noscript><p class="grid-empty">Please enable JavaScript to browse programs, or <a href="#contact">contact us</a> for the full catalog.</p></noscript>
       </div>
     </section>
@@ -319,7 +328,7 @@
           <li class="roadmap-step">
             <span class="roadmap-node" aria-hidden="true">03</span>
             <div class="roadmap-card" data-reveal>
-              <span class="roadmap-kicker">Specialise</span>
+              <span class="roadmap-kicker">Specialize</span>
               <h3>Go deep in one domain</h3>
               <p>RTL design, verification, physical design, DFT, analog or FPGA — with hands-on labs throughout.</p>
               <ul class="tag-list"><li>RTL</li><li>DV / UVM</li><li>PD / STA</li><li>DFT</li><li>Analog</li></ul>
@@ -410,7 +419,7 @@
           </details>
           <details class="faq-item">
             <summary>Front-end, back-end or analog — which track should I choose?</summary>
-            <div class="faq-body"><p>Front-end roles (RTL design, verification) focus on describing and proving the logic, and suit people who enjoy coding and debugging. Back-end roles (physical design, STA, DFT) turn that logic into a manufacturable, testable chip and suit people who like optimisation and analysis. Analog roles (circuit design, layout) work at transistor level. If you’re unsure, start with Foundations and decide once you’ve tried each area.</p></div>
+            <div class="faq-body"><p>Front-end roles (RTL design, verification) focus on describing and proving the logic, and suit people who enjoy coding and debugging. Back-end roles (physical design, STA, DFT) turn that logic into a manufacturable, testable chip and suit people who like optimization and analysis. Analog roles (circuit design, layout) work at transistor level. If you’re unsure, start with Foundations and decide once you’ve tried each area.</p></div>
           </details>
           <details class="faq-item">
             <summary>I’m already working. Can I switch into VLSI or change domains?</summary>

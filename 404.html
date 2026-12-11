@@ -8,22 +8,32 @@
   <meta name="theme-color" content="#050b1a">
   <script>
     // GitHub Pages serves this page for every missing URL, at any depth (e.g. /VLSI_website/a/b/c).
-    // Work out the site root ("/<repo>/" on *.github.io, "/" on a custom domain) and load every asset
-    // from it. The tags are written by script so the browser never pre-fetches them from a wrong path.
-    (function () {
-      var seg = location.pathname.split('/');
-      var root = /\.github\.io$/i.test(location.hostname) && seg.length > 2 ? '/' + seg[1] + '/' : '/';
-      document.documentElement.classList.add('js');
-      document.write(
+    // The site root is "/VLSI_website/" when the URL starts with the repository name (github.io or a
+    // custom domain of the account), otherwise "/" (the site moved to its own domain). Every asset is
+    // loaded from that root; the tags are written by script so nothing is pre-fetched from a wrong path.
+    (function (d) {
+      var REPO = 'VLSI_website';
+      var first = location.pathname.split('/').filter(Boolean)[0] || '';
+      var root = first.toLowerCase() === REPO.toLowerCase() ? '/' + first + '/' : '/';
+      var t; try { t = localStorage.getItem('sv-theme'); } catch (e) {}
+      d.documentElement.setAttribute('data-theme', t === 'light' ? 'light' : 'dark');
+      d.documentElement.classList.add('js');
+      d.write(
         '<base href="' + root + '">' +
         '<link rel="icon" href="' + root + 'assets/img/favicon.svg" type="image/svg+xml">' +
         '<link rel="stylesheet" href="' + root + 'assets/css/styles.css">' +
         '<script src="' + root + 'assets/js/icons.js" defer><\/script>' +
         '<script src="' + root + 'assets/js/circuit-bg.js" defer><\/script>' +
         '<script src="' + root + 'assets/js/main.js" defer><\/script>');
-    })();
+    })(document);
   </script>
-  <noscript><link rel="stylesheet" href="assets/css/styles.css"></noscript>
+  <noscript>
+    <!-- Without JavaScript: the root-relative link works at any depth on the GitHub Pages project site;
+         the relative one covers a page one level deep on a custom domain. A link that misses is ignored. -->
+    <link rel="stylesheet" href="/VLSI_website/assets/css/styles.css">
+    <link rel="stylesheet" href="assets/css/styles.css">
+    <style>.error-actions--js { display: none !important; }</style>
+  </noscript>
 </head>
 <body data-page="404">
   <canvas id="circuit-bg" aria-hidden="true"></canvas>
@@ -34,10 +44,16 @@
       <p class="error-code text-grad" aria-hidden="true">404</p>
       <h1 style="font-size:clamp(1.8rem,4vw,2.6rem)">This net isn’t connected to anything.</h1>
       <p class="section-lead">The page you’re looking for doesn’t exist or has moved.</p>
-      <div class="error-actions">
+      <div class="error-actions error-actions--js">
         <a class="btn btn-primary btn-lg" href="index.html">Back to home <i data-icon="arrow-right"></i></a>
         <a class="btn btn-ghost btn-lg" href="courses.html">Browse courses</a>
       </div>
+      <noscript>
+        <div class="error-actions">
+          <a class="btn btn-primary btn-lg" href="/VLSI_website/">Back to home</a>
+          <a class="btn btn-ghost btn-lg" href="/VLSI_website/courses.html">Browse courses</a>
+        </div>
+      </noscript>
       <p style="margin-top:40px;color:var(--text-mute);font-size:.85rem">Spectrum VLSI Pvt Ltd</p>
     </div>
   </main>
