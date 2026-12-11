@@ -17,7 +17,8 @@
   function reveal(root) { if (SP.reveal) SP.reveal(root); }
 
   var LEVEL_N = { Beginner: 1, Intermediate: 2, Advanced: 3 };
-  var BRAND = CFG.brandName || 'SiliconPath Academy';
+  var BRAND = CFG.brandName || 'Spectrum VLSI';
+  var LEGAL = CFG.legalName || BRAND;
 
   function accent(c) { var d = CAT.domains[c.domains[0]]; return d ? d.color : '#22d3ee'; }
   function domainText(c) {
@@ -320,7 +321,7 @@
       '@type': 'Course',
       name: c.title,
       description: c.summary,
-      provider: { '@type': 'Organization', name: BRAND }
+      provider: { '@type': 'Organization', name: LEGAL }
     });
     document.head.appendChild(ld);
 

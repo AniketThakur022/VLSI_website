@@ -7,8 +7,9 @@
  * After editing, reload the page — no build step is needed.
  */
 window.SITE_CONFIG = {
-  // PLACEHOLDER brand name. Replace it here AND find-and-replace "SiliconPath" in the .html files.
-  brandName: 'SiliconPath Academy',
+  // Short brand (page titles) and registered company name (copyright, consent text, structured data).
+  brandName: 'Spectrum VLSI',
+  legalName: 'Spectrum VLSI Pvt Ltd',
 
   // ---- Contact details (shown in the contact section + footer). Leave '' to hide. ----
   contactEmail: '',      // e.g. 'admissions@example.com'

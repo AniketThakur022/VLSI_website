@@ -1,6 +1,5 @@
 /* ==========================================================================
-   SiliconPath Academy — main stylesheet
-   (Brand name is a placeholder — see README.md)
+   Spectrum VLSI Pvt Ltd — main stylesheet
 
    1.  Fonts
    2.  Design tokens
@@ -365,8 +364,11 @@ main, .site-footer { position: relative; z-index: 1; }
 }
 .brand:hover { color: var(--text); }
 .brand-logo { width: 38px; height: 38px; flex: none; overflow: visible; }
-.brand-trace { stroke-dasharray: 30; stroke-dashoffset: 0; }
-.brand:hover .brand-trace { animation: trace-draw 0.9s var(--ease-out); }
+.brand-bars rect { transform-box: fill-box; transform-origin: 50% 100%; }
+.brand:hover .brand-bars rect { animation: bar-eq 0.9s var(--ease-out); }
+.brand:hover .brand-bars rect:nth-child(2) { animation-delay: 0.06s; }
+.brand:hover .brand-bars rect:nth-child(3) { animation-delay: 0.12s; }
+.brand:hover .brand-bars rect:nth-child(4) { animation-delay: 0.18s; }
 .brand-text { display: flex; flex-direction: column; line-height: 1; }
 .brand-name {
   font-family: var(--font-display);
@@ -2018,9 +2020,10 @@ main, .site-footer { position: relative; z-index: 1; }
   0% { transform: scale(1); opacity: 0.9; }
   80%, 100% { transform: scale(2.8); opacity: 0; }
 }
-@keyframes trace-draw {
-  from { stroke-dashoffset: 30; }
-  to { stroke-dashoffset: 0; }
+@keyframes bar-eq {
+  0%, 100% { transform: scaleY(1); }
+  35% { transform: scaleY(0.45); }
+  70% { transform: scaleY(1.15); }
 }
 @keyframes glow-breathe {
   0%, 100% { opacity: 0.75; transform: translate(-50%, -50%) scale(1); }

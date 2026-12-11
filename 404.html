@@ -2,8 +2,19 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <script>
+    // GitHub Pages serves this page for every missing URL, at any depth (e.g. /VLSI_website/a/b/c).
+    // Point relative links and assets at the site root: "/<repo>/" on *.github.io, "/" on a custom domain.
+    (function () {
+      var seg = location.pathname.split('/');
+      var root = /\.github\.io$/i.test(location.hostname) && seg.length > 2 ? '/' + seg[1] + '/' : '/';
+      var base = document.createElement('base');
+      base.href = root;
+      document.head.appendChild(base);
+    })();
+  </script>
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Page not found — SiliconPath Academy</title>
+  <title>Page not found — Spectrum VLSI</title>
   <meta name="robots" content="noindex">
   <meta name="theme-color" content="#050b1a">
   <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -26,6 +37,7 @@
         <a class="btn btn-primary btn-lg" href="index.html">Back to home <i data-icon="arrow-right"></i></a>
         <a class="btn btn-ghost btn-lg" href="courses.html">Browse courses</a>
       </div>
+      <p style="margin-top:40px;color:var(--text-mute);font-size:.85rem">Spectrum VLSI Pvt Ltd</p>
     </div>
   </main>
 </body>

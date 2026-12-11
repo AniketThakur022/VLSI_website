@@ -140,7 +140,7 @@
         '<div class="pcb">' + svg.join('') + '</div>' +
         '<div class="pkg"><div class="pkg-shadow"></div>' + slabs +
           '<div class="pkg-top"><span class="pkg-dot"></span><div class="die"><div class="die-cells">' + cells + '</div></div>' +
-          '<span class="pkg-mark">SP&middot;01</span></div>' +
+          '<span class="pkg-mark">SV&middot;01</span></div>' +
         '</div>' +
         '<div class="stack">' + layerHtml + pillars + '</div>' +
       '</div></div></div>';

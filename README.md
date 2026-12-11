@@ -1,12 +1,8 @@
-# VLSI training academy website
+# Spectrum VLSI Pvt Ltd — website
 
-A static marketing + course-catalog website for a VLSI training startup, with an animated
+A static marketing + course-catalog website for Spectrum VLSI, a VLSI training company, with an animated
 "live silicon" background (logic gates, flip-flops, MOSFETs, SRAM macros and QFP chips connected by
 routed traces carrying glowing signal pulses) and a 3D isometric chip in the hero section.
-
-> **The brand name "SiliconPath Academy" is a placeholder.** It was chosen only so the design looks
-> complete. A quick web search did not show a VLSI training company with that name, but that is
-> **not** a trademark check. Replace it with your startup's real name before publishing (see below).
 
 No build step, no frameworks, no external requests: plain HTML, CSS and JavaScript with
 self-hosted fonts.
@@ -36,13 +32,12 @@ server gives the exact result.)
 
 ## Customise
 
-### 1. Brand name
-Find-and-replace across all files:
-- `SiliconPath Academy` → your full name
-- `Silicon<span>Path</span>` (the two-tone logo wordmark in the header/footer of each `.html` file)
-- `brandName` in `assets/js/site-config.js`
-
-The logo mark (chip with a trace) is an inline SVG in each page header/footer and `assets/img/favicon.svg`.
+### 1. Brand
+- `brandName` (`Spectrum VLSI`, used in page titles) and `legalName` (`Spectrum VLSI Pvt Ltd`, used in
+  structured data) live in `assets/js/site-config.js`.
+- The header/footer wordmark is `Spectrum <span>VLSI</span>` with the `Pvt Ltd` tag line, in each `.html` file.
+- The registered name also appears in the footer copyright and the form's consent sentence (`index.html`).
+- The logo mark (a chip with spectrum bars) is an inline SVG in each page header/footer and `assets/img/favicon.svg`.
 
 ### 2. Contact details and the enquiry form — `assets/js/site-config.js`
 Everything left empty is **hidden** (no fake numbers or addresses are shown).
@@ -79,7 +74,6 @@ Business facts are deliberately `null` and therefore hidden until you fill them 
 The technical curriculum is a draft of standard industry topics; everything below is a
 business claim or placeholder that **you** must confirm, edit or remove:
 
-- [ ] Brand name, logo wordmark, page titles and the consent sentence in the form.
 - [ ] Contact details and form delivery in `site-config.js` (form is not connected by default).
 - [ ] Fees, duration, format and batch dates per course (currently hidden).
 - [ ] Curriculum, projects, prerequisites and skills per course — review with your instructors.
